@@ -1,0 +1,90 @@
+---
+type: "explainer"
+title: "Run agents on your own machines"
+sidebarTitle: "Machines"
+description: "Start and steer coding agents on your laptop, Coder workspace or exe.dev box from any ref."
+---
+
+import GetHelp from '/snippets/get-help.mdx';
+
+Pairing a laptop or a cloud machine allows you to launch and manage agents on that machine from Ref. Once paired, Ref will run Claude Code, Codex, OpenCode, Cursor CLI or Antigravity CLI under the logins and config already on your machines.
+
+You manage paired machines in **Settings → Machines**.
+
+<Frame caption="Settings → Machines, in the Settings window">
+  <img src="/plans/integrations/images/machines-settings-list.png" alt="The Settings window open on Machines, with the settings sidebar on the left, an online laptop named dev-mbp, an offline machine named studio-mini, and options to add a laptop, server or exe.dev box." />
+</Frame>
+
+## How paired machines work
+
+The Ref CLI on each machine checks in with Ref and reports which agents are installed, whether each is logged in, and which repos the machine shares. When you launch an agent on a machine, Ref sends the run there. The agent works in its own git worktree by default, so your checkout stays as it is, and agents report back into the ref as they work. A machine that stops checking in shows as **Offline**, and Ref doesn't launch on it.
+
+Open a machine to see and change what it offers.
+
+| Affordance | What it does |
+| --- | --- |
+| **Online**, **Launch off**, or **Offline** | The card at the top shows which, with the OS and Ref CLI version. Ref launches here only while it says Online; Offline adds **Remove**, and a run in progress adds **Open**. |
+| **Notes** | What this machine is for. Agents read it when choosing where to run; **Add note** or **Edit** changes it. |
+| **Agents** | Each agent found on the machine is shown as **Logged in**, **Logged out**, or **Login unknown**, with its version and MCP servers. |
+| **New chats** | **Start in** is the folder when a chat doesn't pick one, beginning as **First ticked repo**. **Worktree** stays on so the agent leaves your checkout alone. |
+| **Folders** | The repos agents can use here. Turn one off and the row says **Turned off**, or **Default is off** if it's the folder new chats start in. |
+| **Bridge** | **Run commands from agents** stays off until you turn it on. **Allowed commands** then run at once, anything else asks you first, and **Bridge activity** lists what ran. |
+| **Recent runs** | Earlier runs on this machine. Open a row to go to its chat. |
+
+## When to use your own machines
+
+Pair your own machine to start and steer agents from any harness you've set up there: your laptop, or a cloud machine you control, such as an exe.dev box or a Coder workspace. The agent works with that machine's repos, tools, logins and MCP servers, and you follow it and answer it from the ref.
+
+Skip pairing if you'd rather not keep a machine online for agents: launch [cloud agents](/plans/integrations/overview) or a Ref sandbox from the ref instead.
+
+## Pair a machine
+
+1. In Ref, open **Settings → Machines** and click **Copy command** next to **Laptop or server**.
+2. Run the command in a terminal from a repo on that machine, then approve the machine in your browser.
+3. Back in Settings → Machines, check that the machine shows **Online** and lists its agents and folders.
+4. In a ref, ask its agent to launch a task on the machine, or pick the machine, agent and folder in the launcher and click **Launch on** followed by the machine's name.
+
+<Frame caption="Launching on a paired machine">
+  <img src="/plans/integrations/images/machines-launch-dialog.png" alt="The Launch on a laptop dialog with the machine dev-mbp, the agent Claude Code and the folder ref picked, and a Launch on dev-mbp button." style={{ maxWidth: '380px' }} />
+</Frame>
+
+For a Coder workspace, run `curl -fsSL https://api.plan.ref.tools/plugins/install/remote-agent | bash` inside the workspace instead. For an exe.dev box, follow the [exe.dev guide](/plans/integrations/exe-dev). On a team, admins can turn off **Hosted sandboxes** in **Settings → Admin** so agents on the team's refs run only on machines the team controls.
+
+## Sample prompts
+
+- "Launch the next task on my laptop with Codex."
+- "Run the open tasks on my Coder workspace, one agent each."
+
+## Questions you might have
+
+### Which agents can Ref start on my machine?
+
+Claude Code, Codex, OpenCode, Cursor CLI and Antigravity CLI, whichever are installed there. The machine's **Agents** section shows what Ref found and whether each one is logged in.
+
+### My machine shows Offline.
+
+It has stopped checking in with Ref. Run `ref launch status` on it to see why. You can remove an offline machine from its **···** menu; pair it again by rerunning setup.
+
+### My machine says "Launch is off."
+
+The machine is paired but not taking launches. Run `ref launch enable` on the machine.
+
+### My machine's agents say "Not reported yet."
+
+If they don't appear within a minute, run `ref update` on the machine.
+
+### A repo is missing from Folders.
+
+Run `ref launch repos add <name> <path>` on the machine.
+
+### Can agents run shell commands on my machine?
+
+Only through Bridge: Turn on **Run commands from agents** on the machine's page and run `ref bridge enable` on that machine. Commands in **Allowed commands** run at once; anything else asks you first.
+
+### Can teammates launch on my machine?
+
+No. Only you can see and launch agents on your machines.
+
+Next: [exe.dev](/plans/integrations/exe-dev) sets up a cloud machine that keeps running when your laptop is closed.
+
+<GetHelp/>
