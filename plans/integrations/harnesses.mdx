@@ -21,10 +21,10 @@ A harness is the coding agent Ref starts when you launch work from a ref. Ref pi
 
 ```mermaid
 flowchart LR
-    A["A ref<br/>you launch a task"] --> B["Ref<br/>picks the harness"]
-    B --> C["A harness<br/>Claude Code, Codex…"]
-    C --> D["A sandbox<br/>paid by your plan, key or credits"]
-    C -->|or| E["Your machine<br/>runs under its own login"]
+    A["<b>A ref</b><br/>You launch a task from a ref."] --> B["<b>Ref</b><br/>Ref picks the harness and where to run it based on what you specified at launch time, or your configured defaults."]
+    B --> C["<b>A harness</b><br/>Claude Code, Codex, etc."]
+    C --> D["<b>A sandbox</b><br/>Paid for by your vendor plan or API key, or Ref credits."]
+    C -->|or| E["<b>Your machine</b><br/>Runs under its own login for the chosen harness."]
 ```
 
 In a sandbox, you configure what pays for each run: a Claude or ChatGPT plan, an API key, your team's key, or Ref credits for Pi. On one of your own [machines](/plans/integrations/machines), the agent uses the login already present for the harness there. Either way, an agent reports back to the ref that launched it.
@@ -60,7 +60,7 @@ A team admin can save one key per vendor in Settings → Admin. That key replace
 | What you see | What it shows |
 | --- | --- |
 | Card | The harness name, then **Default for tasks** (shown when Ref starts this harness by default, which you set in Behaviors), its readiness ("Ready on 2 of 3 machines", "Not on a machine yet") and how many are running. |
-| Payment | What pays for the harness's runs in Ref's sandboxes. If your team saved a key for the relevant vendor, the row reads "Using your team's key. Billed to the team by the vendor." and has nothing to edit. |
+| Payment | What pays for the harness's runs in Ref's sandboxes. If your team saved a key for the relevant vendor, the row reads "Using your team's key. Billed to the team by OpenAI." and has nothing to edit. |
 | Runs on | Each paired machine with the agent's state on it: Ready with its version, Not installed, or why it's off. |
 | Add a machine | **Copy command**: "Run the install command from a repo on it, then approve it in the browser." |
 | Use Ref inside… | Claude Code and Codex only. **Open setup** installs Ref's tools, skills and hooks on a machine. |
@@ -106,7 +106,7 @@ Legacy agents (Cursor Cloud, Devin, Warp OZ, Custom HTTP) have pages that hold o
 
 ### Who pays when an agent runs on my own machine?
 
-The logged-in account for the harness you use on that machine. Ref doesn't bill the run, and the Payment section in Ref only covers sandboxes.
+The logged-in account for the harness you use on that machine. On your own machine the agent runs under its own login, so its vendor bills you directly. The Payment section in Ref only covers sandboxes.
 
 ### Claude Code or Codex hit my plan limit. What happens?
 
