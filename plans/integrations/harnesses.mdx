@@ -1,0 +1,133 @@
+---
+type: "explainer"
+title: "Set up harnesses in Ref"
+sidebarTitle: "Harnesses"
+description: "Choose which coding agents Ref can start for you, and which billing plan they run on."
+---
+
+import GetHelp from '/snippets/get-help.mdx';
+
+Ref can launch and hand work to a number of harnesses, either in a sandbox or on your machine, including Pi, Claude Code, Codex, Antigravity, OpenCode and Cursor CLI. Depending on the harness, your work can be billed through your own plan with the harness provider, an API key, or Ref credits. Set up as many harnesses as you like in **Settings → Harnesses**. Where Ref runs Pi sandboxes, Pi is already configured to work with no setup.
+
+Ref's earlier generation of cloud agents (Cursor Cloud, Devin, Warp OZ and Custom HTTP) still work. If you set one up before, it will show as **Legacy**.
+
+<Frame>
+  <img src="/plans/integrations/images/harnesses-settings-list.png" alt="Settings → Harnesses in a new account: Pi is billed in Ref credits and needs no key, while Claude Code, Codex, Antigravity, OpenCode and Cursor CLI each say Add a machine to use it and show Set up." />
+</Frame>
+
+## How harnesses work in Ref
+
+A harness is the coding agent Ref starts when you launch work from a ref. Ref picks one (the default is set in Behaviors) and runs it in one of two places.
+
+```mermaid
+flowchart LR
+    A["A ref<br/>you launch a task"] --> B["Ref<br/>picks the harness"]
+    B --> C["A harness<br/>Claude Code, Codex…"]
+    C --> D["A sandbox<br/>paid by your plan, key or credits"]
+    C -->|or| E["Your machine<br/>runs under its own login"]
+```
+
+In a sandbox, you configure what pays for each run: a Claude or ChatGPT plan, an API key, your team's key, or Ref credits for Pi. On one of your own [machines](/plans/integrations/machines), the agent uses the login already present for the harness there. Either way, an agent reports back to the ref that launched it.
+
+Harnesses differ mainly in how their cloud work is billed and where they run:
+
+| Harness | How work is billed | Runs on |
+| --- | --- | --- |
+| Pi | Ref credits, no key | Sandboxes only |
+| Claude Code | Your Claude Pro or Max plan, or an Anthropic API key | Sandboxes and your machines |
+| Codex | Your ChatGPT plan, or an OpenAI key | Sandboxes and your machines |
+| Antigravity | A Gemini API key | Sandboxes and your machines |
+| OpenCode | An OpenCode Console key, otherwise your OpenAI key | Sandboxes and your machines |
+| Cursor CLI | Nothing in Ref: your Cursor login on the machine | Your machines only |
+
+A harness is available in Ref sandboxes once you configure its payment method in settings. If your team saved a key for that vendor, the team's sandboxes will use that key, and you don't need your own.
+
+## Set up a harness
+
+1. Open **Settings → Harnesses** and select the agent.
+2. Under **Payment**, configure a method. For Claude Code, paste a token from `claude setup-token` under **Claude plan**, or add an API key. For Codex, choose **Sign in with a code** for your ChatGPT plan, or add an OpenAI key.
+3. To run the harness on your own machine, click **Copy command** under **Add a machine** and run the command on that machine, from a repo. Then approve the machine in the browser.
+4. Check the agent's row reads **Ready**.
+
+A team admin can save one key per vendor in Settings → Admin. That key replaces each member's own key in the team's sandboxes.
+
+<Frame>
+  <img src="/plans/integrations/images/harnesses-claude-code.png" alt="The Claude Code page in Settings → Harnesses: Payment lists Claude plan, Bill Claude Code with (Claude plan or API key), At plan limit (Wait or Use API key) and Anthropic API key. Runs on lists Sandboxes, then Add a machine and Use Ref inside Claude Code." />
+</Frame>
+
+## Guide to a harness page
+
+| What you see | What it shows |
+| --- | --- |
+| Card | The harness name, then **Default for tasks** (shown when Ref starts this harness by default, which you set in Behaviors), its readiness ("Ready on 2 of 3 machines", "Not on a machine yet") and how many are running. |
+| Payment | What pays for the harness's runs in Ref's sandboxes. If your team saved a key for the relevant vendor, the row reads "Using your team's key. Billed to the team by the vendor." and has nothing to edit. |
+| Runs on | Each paired machine with the agent's state on it: Ready with its version, Not installed, or why it's off. |
+| Add a machine | **Copy command**: "Run the install command from a repo on it, then approve it in the browser." |
+| Use Ref inside… | Claude Code and Codex only. **Open setup** installs Ref's tools, skills and hooks on a machine. |
+
+Payment is the part that differs most. Open a harness to see its controls.
+
+<AccordionGroup>
+  <Accordion title="Claude Code's Payment">
+
+| Control | Choices | What it does | Default |
+| --- | --- | --- | --- |
+| Claude plan | Paste a token | Runs Claude Code on your Claude Pro or Max plan. The token comes from `claude setup-token`, starts `sk-ant-oat01-` and lasts a year. | None saved |
+| Bill Claude Code with | Claude plan · API key | New threads use your Claude plan, or your API key (or your team's), billed separately. | Claude plan |
+| At plan limit | Wait · Use API key | Wait for your plan to reset, or continue on your API key, billed separately. Shown only while billing the Claude plan. | Wait |
+| Anthropic API key | Add a key | Runs Claude Code, and OpenCode on Anthropic models, in sandboxes. Billed by Anthropic. | None saved |
+
+  </Accordion>
+  <Accordion title="Codex's Payment">
+
+| Control | Choices | What it does | Default |
+| --- | --- | --- | --- |
+| ChatGPT plan | Sign in with a code, or Continue with ChatGPT | Runs Codex in sandboxes on your ChatGPT plan, with Codex's own login. Plan use is separate from Ref's charges. Once connected you see your account, Manage usage, and a menu with Refresh plan, Reconnect and Disconnect. | Not connected |
+| Bill Codex with | ChatGPT plan · API key | Which one Codex bills. Shown only when you have both a plan and an OpenAI key. | Your ChatGPT plan, unless you signed in with a code while an OpenAI key was already saved. Then it stays on the key. |
+| At plan limit | Wait · Use API key | Wait for your plan to reset, or move the sandbox to your OpenAI key and continue the thread. Shown only while billing the plan with a key saved. | Wait |
+| OpenAI API key | Add a key | Runs Codex, and OpenCode on OpenAI, in sandboxes. Billed by OpenAI. | None saved |
+
+  </Accordion>
+  <Accordion title="The other harnesses">
+
+| Harness | Payment | Runs on | Add a machine | Use Ref inside |
+| --- | --- | --- | --- | --- |
+| Pi | Ref credits, with your balance: "Billed in Ref credits. Needs no key." | Sandboxes: "Every image can run it, and the starter when none is set up." | No | No |
+| Antigravity | Gemini API key: "Runs Antigravity and Gemini in sandboxes. Billed by Google." | Your machines, and sandboxes once a key is saved | Yes | No |
+| OpenCode | An OpenCode Console API key, used instead of your OpenAI key when saved. Otherwise your OpenAI key. | Your machines, and sandboxes once a key is saved | Yes | No |
+| Cursor CLI | No Payment section: it runs under your Cursor login on the machine | Your machines | Yes | No |
+
+  </Accordion>
+</AccordionGroup>
+
+Legacy agents (Cursor Cloud, Devin, Warp OZ, Custom HTTP) have pages that hold only the key and a few options. They show only if you set one up before.
+
+## Questions you might have
+
+### Who pays when an agent runs on my own machine?
+
+The logged-in account for the harness you use on that machine. Ref doesn't bill the run, and the Payment section in Ref only covers sandboxes.
+
+### Claude Code or Codex hit my plan limit. What happens?
+
+You decide using the **At plan limit** row in the harness settings. **Wait** holds until your plan resets, and **Use API key** continues on your key, billed separately by the vendor. The plan doesn't switch to a key on its own.
+
+### My team saved a key. Do I still need my own?
+
+Not in the team's sandboxes. The harness's payment row reads "Using your team's key" and there's nothing to edit.
+
+### A harness says Set up. What's missing?
+
+Its row in the harness settings should tell you: a plan or key, a machine, or a sign-in.
+
+### Where did Cursor Cloud, Devin and Warp OZ go?
+
+They're listed in the Legacy section in your harness settings if you set them up previously.
+
+### Which agent does Ref start by default?
+
+You decide from among your configured harnesses in Ref's Behaviors settings.
+
+Next: [Run agents on your own machines](/plans/integrations/machines) to add a laptop or server to Runs on.
+
+<GetHelp/>
