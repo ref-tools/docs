@@ -1,0 +1,12 @@
+{
+  "id": "harnesses-settings-list",
+  "pane": "harnesses",
+  "theme": "light",
+  "scale": 2,
+  "viewport": { "width": 1280, "height": 900 },
+  "state": [],
+  "crop": { "x": 0, "y": 0, "width": 1600, "height": 1260 },
+  "frame": null,
+  "mask": [{ "x": 448, "y": 936, "width": 120, "height": 40 }],
+  "output": "../plans/integrations/images/harnesses-settings-list.png"
+}
