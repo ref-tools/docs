@@ -1,0 +1,100 @@
+---
+type: explainer
+title: Sandboxes
+description: Set up Ref sandboxes to let your agents run in Ref's hosted cloud machines, and start your first sandbox run.
+---
+
+A sandbox is a cloud machine Ref starts for an agent run, so the agent's work is moved off of your laptop. Each sandbox starts from an image: a whole environment with your repos cloned, your setup steps run and your secrets in place. You set an image up once in **Settings → Sandboxes**, and every run after that starts ready.
+
+This page explains what sandboxes offer, how to get them set up, and how to update their configuration.
+
+![Settings → Sandboxes with two images. The storefront image is the default and was built 2 hours ago. The docs-site image is out of date and has a Rebuild now option.](/plans/integrations/images/sandboxes-pane.png)
+
+## Why run agents in sandboxes?
+
+- Agents working on a cloud machine don't need your laptop; you can close it and the work continues.
+- Every run starts from the same environment, so nobody repeats the same setup for every task.
+- You choose what an agent can reach with web access, and which secrets it gets.
+- Your own machines still work. A sandbox is one more (powerful) place to run an agent.
+
+You can still run work on your own machines too: see [Machines](/plans/integrations/machines).
+
+## Start from your local agents
+
+1. In [Harnesses](/plans/integrations/harnesses), set up an agent that can run in a sandbox and select a payment option, so its work is billed the way you choose.
+2. In **Settings → Sandboxes**, select **Install GitHub App** and install it on the account that owns your repos. The row shows until an installation is linked.
+3. Under **Set up a repo**, select **Set up with your agent**. It copies a prompt.
+4. Paste the prompt into your coding agent, in the repo, with Ref connected. The agent reads the stack, shows you a plan for how it fits, and waits for your yes. Then it opens a pull request with any changes the stack needs and adds the image.
+5. Launch an agent from a ref and pick the sandbox in the launch menu. To make it the default, set **Runs on** to a sandbox in Behaviors.
+
+To check the setup, look for the image in the list on Settings → Sandboxes with **Built** and a time.
+
+If the stack can't fit in a sandbox, the agent says which part fails and changes nothing.
+
+## Set up an image by hand
+
+Select **Add an image** at the end of the list.
+
+1. Name the image, and tick the **Repos** it holds. The list shows the repositories Ref's GitHub App can see.
+
+   ![The image editor's Name, Built on and Repos sections, with two repositories ticked.](/plans/integrations/images/sandboxes-editor-repos.png)
+
+2. Add **Setup steps** and a **Start command**. Shell lines run once when the image builds. The start command runs on every launch.
+
+   ![The Setup steps section with two shell lines and a start command, pnpm dev.](/plans/integrations/images/sandboxes-editor-setup.png)
+
+3. Pick the secrets the agent needs under **Env and secrets**.
+
+   ![The Env and secrets section with two secrets, each shown by its last four characters.](/plans/integrations/images/sandboxes-editor-secrets.png)
+
+4. Set **Web access** and **Machine size**.
+
+   ![Web access set to Allowed domains with Package registries on, and Machine size set to Standard.](/plans/integrations/images/sandboxes-editor-web-size.png)
+
+5. Add any **Ports**, choose whether this is the **Default image**, then select **Save**. Ref builds the image.
+
+   ![The Ports section with a web port on 3000, and the Default image switch on.](/plans/integrations/images/sandboxes-editor-ports.png)
+
+## What an image holds
+
+| What you see | What it does |
+| --- | --- |
+| **Name** | Names the image as it appears in Ref and when it is picked to launch an agent. |
+| **Built on** | Starts from a team image. Its repos, steps and secrets come first, and changes to it rebuild this image. Shows only if you belong to a team. |
+| **Repos** | The repositories cloned into the sandbox. |
+| **Setup steps** | Shell lines that run once when the image builds, as `ubuntu` at `/workspace`, after each repo's own setup. Your secrets aren't available while the image builds. |
+| **Start command** | Runs in the background from the first repo's folder each time a sandbox starts or wakes, with the image's secrets. Output goes to `~/.ref/start-command.log`. |
+| **Env and secrets** | Secrets you saved in Settings → Secrets, picked per image and set as environment variables at launch. A value is never shown again once saved. |
+| **Web access** | **Off** reaches GitHub, Claude and Ref only. **Allowed domains** adds the domains you list, up to 50, and a **Package registries** switch for npm, PyPI and Ubuntu packages, download only. **Open web** reaches any site. |
+| **Machine size** | Small (2 vCPU, 4 GB), Standard (4 vCPU, 8 GB) or Large (8 vCPU, 16 GB). A launch can still pick another. |
+| **Ports** | Up to 15 named ports, each with its own URL and an optional **Require Ref sign-in**. |
+| **Default image** | The image new sandboxes use when none is named. |
+
+Open web lets a page that tricks the agent receive your repo's code, so prefer Allowed domains with a full hostname.
+
+## Ports and sign-in
+
+Each port gets a public URL. Bind your server to `0.0.0.0` and read the URL from `REF_PORT_URL_<NAME>`, so a port named `web` is `REF_PORT_URL_WEB`.
+
+Without sign-in, anyone with a sandbox URL can open it. Turn on **Require Ref sign-in** on a port to open it only to people signed in to Ref. To turn it on for all your sandboxes, use the **Require Ref sign-in** switch under Ports on the Sandboxes page. Each sandbox takes the change at its next start or wake, so a webhook or callback port needs `--auth link` to stay open.
+
+## Rebuild, delete and team images
+
+Each image shows **No image yet**, **Building…**, **Built** with its age, **Out of date**, or a failure with its reason, and **Rebuild now** starts a fresh build. Only a change to repos or setup steps rebuilds an image. Deleting an image shuts down running sandboxes on it within a minute.
+
+On a team, only team admins change the team's images. A team image can be the team's default, yours, or both.
+
+## Questions you might have
+
+**Why does Sandboxes say it needs Claude?** Claude Code is the agent Ref starts in a sandbox for work you hand off. This work can be billed to a Claude plan, an Anthropic API key or your team's key in Harnesses → Claude Code. Where Pi is available, you don't need any of those: Pi runs in every image and is billed in Ref credits, with no key to add.
+
+**Do my setup steps see my secrets?** No. Secrets reach the start command and the agent at launch, never the build.
+
+**My server runs but its URL doesn't open. What should I check?** That it listens on `0.0.0.0`, that its port is listed under Ports, and that you're signed in to Ref if the port requires sign-in.
+
+**Can a sandbox install packages later?** Only from package registries if web access allows them. Put installs in the setup steps.
+
+**What does Out of date mean?** The image's build has expired. Select **Rebuild now** to build it again.
+
+
+Next: [Set up harnesses in Ref](/plans/integrations/harnesses) to choose which agents can run on your machines and in a sandbox.

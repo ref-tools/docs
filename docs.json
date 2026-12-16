@@ -75,6 +75,7 @@
               "plans/integrations/devin",
               "plans/integrations/warp-oz",
               "plans/integrations/harnesses",
+              "plans/integrations/sandboxes",
               "plans/integrations/machines",
               "plans/integrations/exe-dev",
               "plans/integrations/claude-code-web",
