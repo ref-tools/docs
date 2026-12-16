@@ -1,0 +1,12 @@
+{
+  "id": "machines-settings-list",
+  "pane": "machines",
+  "theme": "light",
+  "scale": 1,
+  "viewport": { "width": 1280, "height": 900 },
+  "state": [],
+  "crop": { "x": 0, "y": 0, "width": 800, "height": 574 },
+  "frame": null,
+  "mask": [],
+  "output": "../plans/integrations/images/machines-settings-list.png"
+}
