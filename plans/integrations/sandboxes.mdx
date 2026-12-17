@@ -74,7 +74,7 @@ Open web lets a page that tricks the agent receive your repo's code, so prefer A
 
 ## Ports and sign-in
 
-Each port gets a public URL. Bind your server to `0.0.0.0` and read the URL from `REF_PORT_URL_<NAME>`, so a port named `web` is `REF_PORT_URL_WEB`.
+Each port gets a public URL. Bind your server to `0.0.0.0` and read the URL from `REF_PORT_URL_<NAME>`, so a port named `web` is `REF_PORT_URL_WEB`. A port's URL stays the same each time its sandbox wakes, so you can keep it open or bookmark it.
 
 Without sign-in, anyone with a sandbox URL can open it. Turn on **Require Ref sign-in** on a port to open it only to people signed in to Ref. To turn it on for all your sandboxes, use the **Require Ref sign-in** switch under Ports on the Sandboxes page. Each sandbox takes the change at its next start or wake, so a webhook or callback port needs `--auth link` to stay open.
 
