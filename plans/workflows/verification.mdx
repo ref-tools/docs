@@ -1,13 +1,13 @@
 ---
 type: "explainer"
-title: "Check an agent's work from its evidence"
+title: "See how agents verify their work"
 sidebarTitle: "Verification"
-description: "Every task in a ref ends with checks, and Ref's agents attach the evidence for each one, so you can trust task completion from the agent's evidence without reading the diff."
+description: "Every task in a ref includes verification criteria that must be checked before the task is considered complete. As Ref's agents work, they attach proof that each condition was satisfied, so you can trust that a completed task is really done without reading the diff."
 ---
 
-Every task in a ref ends with a short list of checks: outcomes that prove the task is done, written before any code. When a Ref agent finishes, it marks each check passed, failed or not run and puts the evidence right under it, such as a screenshot of the change or the output of a command. You review that evidence, try anything the agent couldn't check, and mark it complete.
+Every task in a ref ends with a short list of checks: outcomes that will prove the task is done, written before any code. When a Ref agent finishes, it marks each check passed, failed or not run and logs the evidence right under it, such as a screenshot of the change or the output of a command. You review that evidence, run any checks that the agent couldn't do alone, and mark it complete.
 
-Use this to review the work an agent did and the proof that they validated its completeness, correctness and safety.
+Task verification lets you review the work an agent did and the proof that they validated its completeness, correctness and safety.
 
 ![A task's Verification section: Needs you, 2 of 3 checks pass, 1 not run. A passing check shows a screenshot of the checkout's saved cards, a passing check holds its test output, and a Not run check carries a Caveat with a link to try it.](/plans/workflows/images/verification-checks.png)
 
