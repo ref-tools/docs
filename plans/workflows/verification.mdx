@@ -15,13 +15,9 @@ Every task in a ref ends with a short list of checks: outcomes that will prove t
 
 Checks are written when the task is planned, under the task's **Verification** heading, as things a reader could watch happen: "The expired link shows the expired page", not "Update the link handler." The agent that does the work runs the checks, records each result against the same check, and adds a summary line on top that says what still needs you and which commit it checked.
 
-```mermaid
-flowchart LR
-  A["Task planned, checks<br/>begin as #quot;Not run#quot;"] --> B[Agent does the work]
-  B --> C[Agent marks each check<br/>and attaches evidence]
-  C --> D[You review, and run only<br/>any check that needs a human]
-  D --> E[PR merges and task<br/>is marked complete]
-```
+<Frame>
+  <img src="/plans/workflows/images/verification-flow.png" alt="Five steps from left to right: a task is planned with its checks set to Not run, the agent does the work, the agent marks each check passed or failed and attaches evidence, you review and run only the checks that need a human, and the PR merges and the task is marked complete." />
+</Frame>
 
 ## What you see under Verification
 
