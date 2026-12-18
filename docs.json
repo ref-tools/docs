@@ -50,6 +50,7 @@
             "pages": [
               "plans/workflows/overview",
               "plans/workflows/multi-agent",
+              "plans/workflows/verification",
               "plans/workflows/claude-code-hook"
             ]
           },
