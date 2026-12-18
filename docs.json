@@ -76,6 +76,7 @@
               "plans/integrations/devin",
               "plans/integrations/warp-oz",
               "plans/integrations/harnesses",
+              "plans/integrations/behaviors",
               "plans/integrations/automations",
               "plans/integrations/sandboxes",
               "plans/integrations/machines",
