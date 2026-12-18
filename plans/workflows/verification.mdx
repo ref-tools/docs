@@ -1,0 +1,75 @@
+---
+type: "explainer"
+title: "Check an agent's work from its evidence"
+sidebarTitle: "Verification"
+description: "Every task in a ref ends with checks, and Ref's agents attach the evidence for each one, so you can trust task completion from the agent's evidence without reading the diff."
+---
+
+Every task in a ref ends with a short list of checks: outcomes that prove the task is done, written before any code. When a Ref agent finishes, it marks each check passed, failed or not run and puts the evidence right under it, such as a screenshot of the change or the output of a command. You review that evidence, try anything the agent couldn't check, and mark it complete.
+
+Use this to review the work an agent did and the proof that they validated its completeness, correctness and safety.
+
+![A task's Verification section: Needs you, 2 of 3 checks pass, 1 not run. A passing check shows a screenshot of the checkout's saved cards, a passing check holds its test output, and a Not run check carries a Caveat with a link to try it.](/plans/workflows/images/verification-checks.png)
+
+## How verification works
+
+Checks are written when the task is planned, under the task's **Verification** heading, as things a reader could watch happen: "The expired link shows the expired page", not "Update the link handler". The agent that does the work runs them, records each result against the same check, and adds a summary line on top that says what still needs you and which commit it checked.
+
+```mermaid
+flowchart LR
+  A[Task planned<br/>checks start ⬜] --> B[Agent does the work]
+  B --> C[Agent marks each check<br/>and attaches evidence]
+  C --> D[You review the evidence<br/>and try what wasn't checked]
+  D --> E[Task done<br/>when its PR merges]
+```
+
+## What you see under Verification
+
+| What you see | What it means |
+| --- | --- |
+| **Summary line** | Clear, Needs you, Running or Failing, how many checks pass, and the commit they were checked at |
+| `✅` **Passed** | The agent checked it and left evidence you can open under the line |
+| `❌` **Failed** | The agent checked it and says what it saw instead |
+| `⬜` **Not run** | The agent couldn't check it and says why, with a link to try it yourself |
+| **Screenshots** | Open under their check. Three or more stack into one card, and each opens full size |
+| **Folded output** | Command output and charts sit in a fold under their check |
+
+## What counts as evidence
+
+- A screenshot of the change, or two captioned before and after.
+- A few lines of real output, with the command that produced them.
+- A number with its command and commit, never an estimate.
+- A chart folded under the check, such as a test failing on `main` and passing on the branch, or a metric against its budget.
+
+A link to a passing CI run sits beside a check but doesn't pass it on its own. When an agent writes `✅` with nothing after it, Ref flags the write back to the agent.
+
+## Check a finished task
+
+1. Read the summary line. **Clear** means every check passed with evidence.
+2. Open the evidence under each `✅` and compare it with the check's title.
+3. For each Not run check, follow its link and try it yourself.
+4. Mark the task complete from its title, or let the agent mark it when its PR merges. Only editors can mark tasks complete.
+
+On a project ref with several workstreams, each check waiting on you also shows as a **Needs review** line near the top, with its try link, so you can work through them in one place. On GitHub, a pull request opened by a Ref agent ends its description with the same checks, verdict and caveats.
+
+## Tips for better results
+
+- Write each check as something you could watch happen, so the evidence can show it.
+- Ask for a screenshot on any check about the UI.
+- Keep a task to five checks or fewer. More usually means two tasks.
+
+## Sample prompts
+
+- "Run every check on these tasks and attach the evidence under each one."
+- "Staging has the new build. Re-run the checks that were Not run."
+- "Add a check that the empty state still shows when there are no saved cards."
+
+## Questions you might have
+
+**Does Ref run the checks itself?** No. The agent doing the task runs them, and the results and evidence stay in the task, where your team can see them.
+
+**Do I get evidence from any agent?** From agents connected to Ref, which write back into the ref. An agent working outside Ref won't fill in the checks.
+
+**Does this replace code review?** No. Verification checks the outcome, [Change Control](/plans/collaboration/change-control) checks that each pull request matches the approved plan, and your code review stays as it is.
+
+Next: [Multi-Agent Orchestration](/plans/workflows/multi-agent) launches several agents from one ref, each reporting its checks back.
