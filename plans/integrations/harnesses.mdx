@@ -2,12 +2,12 @@
 type: "explainer"
 title: "Set up harnesses in Ref"
 sidebarTitle: "Harnesses"
-description: "Choose which coding agents Ref can start for you, and which billing plan they run on."
+description: "Choose which coding agents Ref can start for you, which one starts by default, and which billing plan they run on."
 ---
 
 import GetHelp from '/snippets/get-help.mdx';
 
-Ref can launch and hand work to a number of harnesses, either in a sandbox or on your machine, including Pi, Claude Code, Codex, Antigravity, OpenCode and Cursor CLI. Depending on the harness, your work can be billed through your own plan with the harness provider, an API key, or Ref credits. Set up as many harnesses as you like in **Settings → Harnesses**. Where Ref runs Pi sandboxes, Pi is already configured to work with no setup.
+Ref can launch and hand work to a number of harnesses, either in a sandbox or on your machine, including Pi, Claude Code, Codex, Antigravity, OpenCode and Cursor CLI. Depending on the harness, your work can be billed through your own plan with the harness provider, an API key, or Ref credits. Set up as many harnesses as you like in **Settings → Harnesses**, and pick the one Ref starts when you don't name one. Where Ref runs Pi sandboxes, Pi is already configured to work with no setup.
 
 Ref's earlier generation of cloud agents (Cursor Cloud, Devin, Warp OZ and Custom HTTP) still work. If you set one up before, it will show as **Legacy**.
 
@@ -17,7 +17,7 @@ Ref's earlier generation of cloud agents (Cursor Cloud, Devin, Warp OZ and Custo
 
 ## How harnesses work in Ref
 
-A harness is the coding agent Ref starts when you launch work from a ref. Ref picks one (the default is set in Behaviors) and runs it in one of two places.
+A harness is the coding agent Ref starts when you launch work from a ref. Ref picks one (the harness on the **Default** row at the top of Settings → Harnesses, unless you name another) and runs it in one of two places.
 
 ```mermaid
 flowchart LR
@@ -51,6 +51,28 @@ A harness is available in Ref sandboxes once you configure its payment method in
 
 A team admin can save one key per vendor in Settings → Admin. That key replaces each member's own key in the team's sandboxes.
 
+## Choose the default harness
+
+The **Default** row at the top of Settings → Harnesses shows the harness and model level Ref starts when a launch doesn't name one, such as "Claude Code · Opus 5.5 · High effort". Open the row to change them. The default applies to new refs, chats, comments, Slack mentions, automations and hand-offs, and your own default wins over your team's wherever you launch.
+
+| Setting | What it does | If not set |
+| --- | --- | --- |
+| Harness | The harness your launches start when they don't specify one. | Pi on Ref credits. In a team, your team's default. |
+| Model level | The default model, and its effort, for your launches. If you pick a different model level in chat, it applies there instead. Auto lets the harness pick its strong model. | Auto |
+| Image | The sandbox image a launch starts from. | Starter. In a team, your team's default. |
+| Sub-agents | How an agent's sub-agents run unless an alternative is named in the launch: Same as parent, or Default. | Same as parent |
+
+In a team, a **Team default** section sets Harness, Model level and Image for members with no default of their own. Only team admins change it.
+
+Add an exception only where one kind of launch should differ from the default. Remove it and that launch follows the default again.
+
+| Exception | Settings | What it changes |
+| --- | --- | --- |
+| New refs | Harness, Runs on | Where your prompt goes when you start a ref, and where the new ref starts. |
+| Handing off work | Harness, Runs on | What Ref's agent launches for each workstream and task it fans out, and where those agents start. |
+
+**Runs on** lists your machines and sandbox images. If the Default row says "Ref's agent can't hand off tasks.", the harness it hands work to isn't ready. Open the row and finish that harness's setup.
+
 <Frame>
   <img src="/plans/integrations/images/harnesses-claude-code.png" alt="The Claude Code page in Settings → Harnesses: Payment lists Claude plan, Bill Claude Code with (Claude plan or API key), At plan limit (Wait or Use API key) and Anthropic API key. Runs on lists Sandboxes, then Add a machine and Use Ref inside Claude Code." />
 </Frame>
@@ -59,11 +81,11 @@ A team admin can save one key per vendor in Settings → Admin. That key replace
 
 | What you see | What it shows |
 | --- | --- |
-| Card | The harness name, then **Default for tasks** (shown when Ref starts this harness by default, which you set in Behaviors), its readiness ("Ready on 2 of 3 machines", "Not on a machine yet") and how many are running. |
+| Card | The harness name, then **Default for tasks** (shown when this harness is your **Default**), its readiness ("Ready on 2 of 3 machines", "Not on a machine yet") and how many are running. |
 | Payment | What pays for the harness's runs in Ref's sandboxes. If your team saved a key for the relevant vendor, the row reads "Using your team's key. Billed to the team by OpenAI." and has nothing to edit. |
 | Runs on | Each paired machine with the agent's state on it: Ready with its version, Not installed, or why it's off. |
 | Add a machine | **Copy command**: "Run the install command from a repo on it, then approve it in the browser." |
-| Use Ref inside… | Claude Code and Codex only. **Open setup** installs Ref's tools, skills and hooks on a machine. |
+| Use Ref inside… | Claude Code and Codex only. A command to run in a terminal on each machine, which installs Ref's tools, skills and hooks. **Tools only** copies a command that installs only the tools, and **Uninstall** copies one that removes Ref. |
 
 Payment is the part that differs most. Open a harness to see its controls.
 
@@ -126,7 +148,7 @@ They're listed in the Legacy section in your harness settings if you set them up
 
 ### Which agent does Ref start by default?
 
-You decide from among your configured harnesses in Ref's Behaviors settings.
+The one on the **Default** row at the top of Settings → Harnesses. Open it to pick from your configured harnesses, set the model level and image, and add exceptions for new refs or handed-off work.
 
 Next: [Run agents on your own machines](/plans/integrations/machines) to add a laptop or server to Runs on.
 

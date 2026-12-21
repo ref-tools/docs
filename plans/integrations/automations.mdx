@@ -4,22 +4,20 @@ title: Automations
 description: Make an agent start on its own, on a schedule or when something happens.
 ---
 
-An automation starts an agent for you, on a schedule or when something happens, such as a pull request opening or a Datadog alert firing. Each run follows instructions you write once and keep in a ref you can edit. Set them up in **Settings → Automations**.
+An automation starts an agent for you, on a schedule or when something happens, such as a pull request opening or a Datadog alert firing. Each run follows instructions you write once and keep in a ref you can edit. Set them up on the **Automations** page: select **Automations** under Home in the app sidebar.
 
 Automations help when you want agents to perform a recurring task, like a Monday metrics review, or to act on a recurring trigger, like an alert or event to respond to. This page explains how automations work in Ref and how to set one up.
-
-![The New automation form in Team automations: Name, Instructions, When set to run on a schedule every Monday at 9:00 AM, Runs with Default, and Create automation.](/plans/integrations/images/automations-new.png)
 
 ## How automations work in Ref
 
 An automation has a name, instructions, a start condition and, if you want one, an agent and image. The instructions say what the agent does each time: the refs to read, and where its work goes, such as a new ref or one that already exists. Ref keeps your automations in an Automations ref, so you edit them like any other ref.
 
-{/* DIAGRAM: 1. The automation starts (on its schedule, or when its trigger fires) → 2. Ref starts an agent (with your instructions) → 3. The work lands in a ref (listed under Recent runs) */}
+{/* DIAGRAM: 1. The automation starts (on its schedule, or when its trigger fires) → 2. Ref starts an agent (with your instructions) → 3. The work lands in a ref (listed in its runs on the Automations page) */}
 
 ```mermaid theme={null}
 flowchart LR
     A["<b>1. The automation starts</b><br/>On its schedule, or when its trigger fires."] --> B["<b>2. Ref starts an agent</b><br/>With your instructions."]
-    B --> C["<b>3. The work lands in a ref</b><br/>Listed under Recent runs."]
+    B --> C["<b>3. The work lands in a ref</b><br/>Listed in its runs on the Automations page."]
 ```
 
 What starts an automation is its **Runs on** setting:
@@ -31,7 +29,7 @@ What starts an automation is its **Runs on** setting:
 
 ## Your automations and Team automations
 
-In a team space, **Settings → Automations** has two lists, and each one works the same way. Outside a team, you have only your own.
+In a team space, the Automations page has two lists, **Your automations** and **Team automations** (followed by your team's name), and both work the same way. Outside a team, you have only your own.
 
 | | Your automations | Team automations |
 | - | - | - |
@@ -40,54 +38,50 @@ In a team space, **Settings → Automations** has two lists, and each one works 
 
 ## Set up an automation
 
-1. Open **Settings → Automations** and select **Your automations** or **Team automations**.
-2. Next to **New automation**, select **Add**. Or select **Ask an agent**, which opens a chat on the Automations ref where an agent asks what starts it, what it does each time, where the result goes and, in a team, whose it is.
+1. Select **Automations** in the app sidebar.
+2. In the header of **Your automations** or **Team automations**, select **Add**. To have an agent set it up with you instead, select **Ask an agent** and describe the automation. The agent asks what starts it, what it does each time, where the result goes and, in a team, whose it is.
 3. Enter a **Name** and the **Instructions**.
-4. Under **When**, set **Runs on** to **Schedule** and choose **Repeats** and a time, or to **Trigger** and choose the trigger. The two sections below set up each kind of trigger.
-5. Under **Runs with**, leave the agent and image on **Default**, or pick them. The defaults come from Ref's Behaviors settings. A run continues on the ref's agent when it matches, and otherwise starts a new agent.
+4. Set **Runs on** to **Schedule** and choose **Repeats** and a time, or to **Trigger** and choose the trigger. The trigger's state shows beside it, such as "Needs its signing secret". The sections below explain how to set up each kind of trigger.
+5. Under **Runs with**, leave the agent and image on **Default**, or pick them. The defaults come from the **Default** row in Settings → Harnesses. A run continues on the ref's agent when it matches, and otherwise starts a new agent.
 6. Select **Create automation**.
 
-To check that it worked, look for the count to go up on **Settings → Automations**. After the first run, it appears under **Recent runs**, and selecting it opens the ref it made.
-
-![Settings → Automations: Team automations has 3 and Your automations has 1.](/plans/integrations/images/automations-settings-list.png)
+To check that it worked, look for the new automation in the list. After its first run, select the chevron at the left of its row to see its latest runs, then select a run to open the ref it made.
 
 ## Start an automation from GitHub
 
 A GitHub trigger starts an automation when an event happens in a repository.
 
-1. Open **Settings → GitHub**. Under **GitHub App installation**, select **Add an account** and install Ref's GitHub App on the account that owns the repository.
-2. Ref makes a trigger for that account. It shows under **Automations** in **Settings → GitHub** as **Installed, no events yet**, and as **Configured** once the first event arrives.
-3. In the New automation form, set **Runs on** to **Trigger** and pick that account's trigger.
+1. Open **Settings → Integrations → GitHub**. Under **GitHub App installation**, select **Add an account** and install Ref's GitHub App on the account that owns the repository.
+2. Ref makes a trigger for that account. It shows under **Automations** on the GitHub page as **Installed, no events yet**, and as **Configured** once the first event arrives.
+3. In the **Add** form, set **Runs on** to **Trigger** and pick that account's trigger.
 4. Pick the **Repository**, from the repositories the app covers on that account.
 5. Turn on the **Events** that start it. Any one of them does. The common ones are **Pull request opened**, **Pull request labelled**, **Review submitted**, **Check run completed**, **Issue opened** and **Comment added**. Select **Show all** for the rest.
 6. Optional: under **Only events where**, add `field=value` filters, like `label=ref-review` or `base_branch=main`.
 
 **Only from people with write access** is on by default when you pick issue or comment events. With it on, only owners, members and collaborators can start the automation with those events. Turning it off lets anyone who can comment start it. It applies to every event you picked, so events with no author, like checks and pushes, never match while it's on.
 
-If the account's trigger reads **Not receiving events**, open it in **Settings → GitHub**. **Review in GitHub** opens the app's installation there, and **Install again** appears if the app was uninstalled.
+If the account's trigger reads **Not receiving events**, open it in **Settings → Integrations → GitHub**. **Review in GitHub** opens the app's installation there, and **Install again** appears if the app was uninstalled.
 
 ## Start an automation from Datadog
 
 A Datadog trigger starts an automation when a Datadog monitor alerts. A team admin sets it up once for the team.
 
-1. Open **Settings → Datadog**. Under **Keys**, pick your **Datadog site**.
+1. Open **Settings → Integrations → Datadog**. Under **Keys**, pick your **Datadog site**.
 2. Save a Datadog **API key** and an **Application key**. Make the application key on a Datadog service account, so it outlasts any one person. It needs Monitors Read and Write, Monitor Notification Rules Write, Create Webhooks, Integrations Read and Events Read.
 3. Under **Alerts**, name the trigger and select **Set up**. Ref makes the trigger, a Datadog webhook that holds its secret, a rule that sends every monitor alert to it, and a test alert.
 4. Wait for the test alert, which takes a minute or two. The row reads **Configured** once alerts arrive.
-5. In the New automation form, set **Runs on** to **Trigger** and pick the Datadog trigger.
+5. In the **Add** form, set **Runs on** to **Trigger** and pick the Datadog trigger.
 6. Optional: under **Only posts where**, add `field=value` filters, like `tags=service:checkout` or `monitor_id=123456`. The form says how many Datadog monitors match.
 
 A team that wires Datadog with Terraform or its own scripts runs `ref trigger create` instead.
 
-## Guide to an automations page
+## Guide to the Automations page
 
 | What you see | What it shows |
 | - | - |
-| Instructions and list | **Open** goes to the Automations ref that holds the instructions and the full list. |
-| New automation | **Add** opens the form. **Ask an agent** opens a chat where an agent sets it up with you. |
-| Recent runs | The last five runs, each with its automation's name and age. **More** opens the Automations ref. |
-
-![The Team automations page: Instructions and list, New automation with Add and Ask an agent, and Recent runs.](/plans/integrations/images/automations-team.png)
+| List header | **Add** opens a short form for a new automation. **Ask an agent** takes your request and starts a chat where an agent sets the automation up with you. |
+| A row | The automation and its last run. Select the row to open the automation. If it has stopped, hover over the row to see why. |
+| The chevron on a row | Shows the automation's five latest runs under its row. **Show 5 more** loads older runs. Select a run to open it. |
 
 ## Tips for better results
 
@@ -108,16 +102,16 @@ The agent in **Ask an agent** asks you the questions above. You can also start w
 
 ## Questions you might have
 
-**What happens when an automation keeps failing?** After three failed runs in a row, an automation turns itself off. **Settings → Automations** then shows how many turned themselves off, with an **Open** button that takes you to them. To turn one back on, open it from **Instructions and list**, select the automation icon in the ref's header, and choose **⋯ → Resume**. Resuming resets the count of failed runs and doesn't replay the runs it missed.
+**What happens when an automation keeps failing?** After three failed runs in a row, an automation turns itself off, and the Automations row in the app sidebar shows an orange mark. To turn one back on, open it from its row on the Automations page, select the automation icon in the ref's header, and choose **⋯ → Resume**. Resuming resets the count of failed runs and doesn't replay the runs it missed.
 
 **How do I run an automation now, or pause it?** Open it the same way and use the automation icon in the header. **Run now** starts it with optional context, and **⋯** has **Change schedule**, **Change agent and image** and **Pause**.
 
-**How do I change what an automation does?** Select **Open** next to **Instructions and list** and edit the Automations ref.
+**How do I change what an automation does?** Open it from its row on the Automations page and edit its instructions.
 
-**The trigger list says "No triggers yet". What do I do?** Install Ref's GitHub App in **Settings → GitHub**, set up Datadog in **Settings → Datadog**, or make one with `ref trigger create`.
+**The trigger list says "No triggers yet". What do I do?** Install Ref's GitHub App in **Settings → Integrations → GitHub**, set up Datadog in **Settings → Integrations → Datadog**, or make one with `ref trigger create`.
 
-**Which agent runs my automation?** The one you pick under **Runs with**. Left on **Default**, it follows the default agent and image in Ref's Behaviors settings.
+**Which agent runs my automation?** The one you pick under **Runs with**. Left on **Default**, it uses the harness and image set on the **Default** row in Settings → Harnesses.
 
-**What does Didn't run mean under Recent runs?** The run failed, and Failed shows beside the automation's name. A run that was canceled shows as Skipped.
+**What does Didn't start mean in an automation's runs?** The run failed before its agent started. A run that was canceled shows as Skipped.
 
 Next: [GitHub Issues & PRs](https://docs.ref.tools/plans/integrations/github) to connect the repositories a trigger listens to.
