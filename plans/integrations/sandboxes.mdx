@@ -8,7 +8,7 @@ A sandbox is a cloud machine Ref starts for an agent run, so the agent's work is
 
 This page explains what sandboxes offer, how to get them set up, and how to update their configuration.
 
-![Settings → Sandboxes with two images. The storefront image is the default and was built 2 hours ago. The docs-site image is out of date and has a Rebuild now option.](/plans/integrations/images/sandboxes-pane.png)
+![The Sandboxes section of Settings → Machines with two images. The storefront image is the default and was built 2 hours ago. The docs-site image is out of date and has a Rebuild now option.](/plans/integrations/images/sandboxes-pane.png)
 
 ## Why run agents in sandboxes?
 
@@ -43,9 +43,9 @@ Select **Add an image** at the end of the list.
 
    ![The Setup steps section with two shell lines and a start command, pnpm dev.](/plans/integrations/images/sandboxes-editor-setup.png)
 
-3. Pick the secrets the agent needs under **Env and secrets**.
+3. Pick the secrets the agent needs under **Secrets**.
 
-   ![The Env and secrets section with two secrets, each shown by its last four characters.](/plans/integrations/images/sandboxes-editor-secrets.png)
+   ![The Secrets section with two secrets, each shown by its last four characters.](/plans/integrations/images/sandboxes-editor-secrets.png)
 
 4. Set **Web access** and **Machine size**.
 
@@ -64,7 +64,7 @@ Select **Add an image** at the end of the list.
 | **Repos** | The repositories cloned into the sandbox. |
 | **Setup steps** | Shell lines that run once when the image builds, as `ubuntu` at `/workspace`, after each repo's own setup. Your secrets aren't available while the image builds. |
 | **Start command** | Runs in the background from the first repo's folder each time a sandbox starts or wakes, with the image's secrets. Output goes to `~/.ref/start-command.log`. |
-| **Env and secrets** | Secrets you saved under **Secrets** in Settings → Machines, picked per image and set as environment variables at launch. A value is never shown again once saved. |
+| **Secrets** | Secrets you saved under **Secrets** in Settings → Machines, picked per image and set as environment variables at launch. A value is never shown again once saved. |
 | **Web access** | **Off** reaches GitHub, Claude and Ref only. **Allowed domains** adds the domains you list, up to 50, and a **Package registries** switch for npm, PyPI and Ubuntu packages, download only. **Open web** reaches any site. |
 | **Machine size** | Small (2 vCPU, 4 GB), Standard (4 vCPU, 8 GB) or Large (8 vCPU, 16 GB). A launch can still pick another. |
 | **Ports** | Up to 15 named ports, each with its own URL and an optional **Require Ref sign-in**. |
