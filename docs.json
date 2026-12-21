@@ -51,6 +51,7 @@
               "plans/workflows/overview",
               "plans/workflows/multi-agent",
               "plans/workflows/verification",
+              "plans/integrations/automations",
               "plans/workflows/claude-code-hook"
             ]
           },
@@ -69,26 +70,37 @@
             ]
           },
           {
-            "group": "Integrations",
+            "group": "Settings",
             "pages": [
-              "plans/integrations/overview",
-              "plans/integrations/cursor",
-              "plans/integrations/devin",
-              "plans/integrations/warp-oz",
               "plans/integrations/harnesses",
-              "plans/integrations/behaviors",
-              "plans/integrations/automations",
-              "plans/integrations/sandboxes",
               "plans/integrations/machines",
+              "plans/integrations/sandboxes",
+              {
+                "group": "Integrations",
+                "pages": [
+                  "plans/integrations/overview",
+                  "plans/integrations/github",
+                  "plans/integrations/linear",
+                  "plans/integrations/slack",
+                  "plans/integrations/asana",
+                  "plans/integrations/custom-mcp"
+                ]
+              },
+              "plans/integrations/behaviors",
+              "plans/collaboration/change-control"
+            ]
+          },
+          {
+            "group": "More integrations",
+            "pages": [
               "plans/integrations/exe-dev",
-              "plans/integrations/claude-code-web",
               "plans/integrations/codex",
-              "plans/integrations/linear",
-              "plans/integrations/asana",
-              "plans/integrations/github",
-              "plans/integrations/slack",
-              "plans/integrations/custom-mcp",
-              "plans/integrations/custom-launchers"
+              "plans/integrations/claude-code-web",
+              "plans/integrations/custom-launchers",
+              {
+                "group": "Legacy cloud agents",
+                "pages": ["plans/integrations/cursor", "plans/integrations/devin", "plans/integrations/warp-oz"]
+              }
             ]
           },
           {
@@ -96,7 +108,6 @@
             "pages": [
               "plans/collaboration/sharing",
               "plans/collaboration/reviews",
-              "plans/collaboration/change-control",
               "plans/collaboration/team-visibility"
             ]
           },
