@@ -17,7 +17,7 @@ Ref's earlier generation of cloud agents (Cursor Cloud, Devin, Warp OZ and Custo
 
 ## How harnesses work in Ref
 
-A harness is the coding agent Ref starts when you launch work from a ref. Ref picks one (the **Default** at the top of Settings → Harnesses, unless you name another) and runs it in one of two places.
+A harness is the coding agent Ref starts when you launch work from a ref. Ref picks one (the harness on the **Default** row at the top of Settings → Harnesses, unless you name another) and runs it in one of two places.
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ A team admin can save one key per vendor in Settings → Admin. That key replace
 
 ## Choose the default harness
 
-The **Default** row at the top of Settings → Harnesses names the harness and model level Ref starts when a launch doesn't name one, such as "Claude Code · Opus 5.5 · High effort". Open it to change them. The default applies to new refs, chats, comments, Slack mentions, automations and hand-offs, and your own default wins over your team's wherever you launch.
+The **Default** row at the top of Settings → Harnesses shows the harness and model level Ref starts when a launch doesn't name one, such as "Claude Code · Opus 5.5 · High effort". Open the row to change them. The default applies to new refs, chats, comments, Slack mentions, automations and hand-offs, and your own default wins over your team's wherever you launch.
 
 | Setting | What it does | If not set |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Add an exception only where one kind of launch should differ from the default. R
 | New refs | Harness, Runs on | Where your prompt goes when you start a ref, and where the new ref starts. |
 | Handing off work | Harness, Runs on | What Ref's agent launches for each workstream and task it fans out, and where those agents start. |
 
-Runs on lists your machines and sandbox images. If the Default row says "Ref's agent can't hand off tasks.", the harness it hands off to isn't ready: open the row and finish that harness's setup.
+**Runs on** lists your machines and sandbox images. If the Default row says "Ref's agent can't hand off tasks.", the harness it hands work to isn't ready. Open the row and finish that harness's setup.
 
 <Frame>
   <img src="/plans/integrations/images/harnesses-claude-code.png" alt="The Claude Code page in Settings → Harnesses: Payment lists Claude plan, Bill Claude Code with (Claude plan or API key), At plan limit (Wait or Use API key) and Anthropic API key. Runs on lists Sandboxes, then Add a machine and Use Ref inside Claude Code." />
@@ -85,7 +85,7 @@ Runs on lists your machines and sandbox images. If the Default row says "Ref's a
 | Payment | What pays for the harness's runs in Ref's sandboxes. If your team saved a key for the relevant vendor, the row reads "Using your team's key. Billed to the team by OpenAI." and has nothing to edit. |
 | Runs on | Each paired machine with the agent's state on it: Ready with its version, Not installed, or why it's off. |
 | Add a machine | **Copy command**: "Run the install command from a repo on it, then approve it in the browser." |
-| Use Ref inside… | Claude Code and Codex only. The command that installs Ref's tools, skills and hooks, to run in a terminal on each machine. **Tools only** copies a command that adds just the tools, and **Uninstall** one that takes Ref out. |
+| Use Ref inside… | Claude Code and Codex only. A command to run in a terminal on each machine, which installs Ref's tools, skills and hooks. **Tools only** copies a command that installs only the tools, and **Uninstall** copies one that removes Ref. |
 
 Payment is the part that differs most. Open a harness to see its controls.
 

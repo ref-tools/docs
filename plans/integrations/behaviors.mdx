@@ -6,7 +6,7 @@ description: Set the rules agents follow on each kind of run, and what they do w
 
 Settings → Behaviors holds the rules agents follow on each kind of run, and what they do with the pull requests they open. Set them once, and every comment, Slack mention and automation run follows them. You need at least one [harness](https://docs.ref.tools/plans/integrations/harnesses) set up first.
 
-Which harness, model level and image a launch starts with is set on the **Default** row in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness), along with its exceptions.
+To choose the harness, model level and image a launch starts with, use the **Default** row in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness).
 
 ## Rules
 
@@ -22,7 +22,7 @@ For example, ask an agent:
 
 > "Add a rule on comments: whenever a comment asks for an edit, resolve the thread."
 
-A run reads the first 4,000 characters of each kind's rules, and Ref flags a kind that goes past the limit.
+Each run reads the first 4,000 characters of the rules for its kind. If a kind's rules go past that, its row says **Too long**.
 
 ## Pull requests
 
@@ -35,7 +35,7 @@ Merging acts as you on GitHub, so it needs your GitHub sign-in. Until you've sig
 
 ## Questions you might have
 
-**Where did the default agent go?** To the **Default** row at the top of [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness). Overrides are there too, now called Exceptions.
+**Where did the default agent go?** It moved to the **Default** row at the top of [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness), along with Overrides, which are now called Exceptions.
 
 **Where do I set up the agents themselves?** Select which agents you want to run and manage billing for each one in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses). Behaviors only sets the rules they follow and what they do with pull requests.
 
