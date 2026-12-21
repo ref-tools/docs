@@ -1,42 +1,18 @@
 ---
 type: reference
 title: Behaviors
-description: Set which agent Ref starts by default, the rules agents follow, and what they do with pull requests.
+description: Set the rules agents follow on each kind of run, and what they do with pull requests.
 ---
 
-Settings → Behaviors holds the defaults behind every agent launch. Set them once, and a new ref, chat, comment, Slack mention, automation or hand-off starts the same way each time. You need at least one [harness](https://docs.ref.tools/plans/integrations/harnesses) set up first.
+Settings → Behaviors holds the rules agents follow on each kind of run, and what they do with the pull requests they open. Set them once, and every comment, Slack mention and automation run follows them. You need at least one [harness](https://docs.ref.tools/plans/integrations/harnesses) set up first.
 
-![The full Settings window on Behaviors, showing the Default, Overrides, Hooks and Pull requests sections.](/plans/integrations/images/behaviors-settings.png)
+Which harness, model level and image a launch starts with is set on the **Default** row in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness), along with its exceptions.
 
-## Default
+## Rules
 
-The default is how a launch behaves when no choice is specified for the settings below. This default applies to new refs, chats, comments, Slack mentions, automations and hand-offs. Your own default wins over your team's wherever you launch.
+Rules are what agents follow on each kind of run. Your team's rules come before yours. Each rule is an ordinary ref, so changing one opens it. You can also ask any agent to add one.
 
-| Setting | What it does | If not set |
-| --- | --- | --- |
-| Harness | The harness your launches start when they don't specify one. | Pi on Ref credits. In a team, your team's default. |
-| Model level | The default model, and its effort, for your launches. If you pick a different model level in chat, it applies there instead. Auto lets the harness pick its strong model. | Auto |
-| Image | The sandbox image a launch starts from. | Starter. In a team, your team's default. |
-| Sub-agents | How an agent's sub-agents run unless an alternative is named in the launch: Same as parent, or Default. | Same as parent |
-
-In a team, a Team default section sets the same three rows for members with no default of their own. Only team admins change it.
-
-## Overrides
-
-Add an override only where one kind of launch should differ from the default. Remove it and that launch follows the default again.
-
-| Override | Settings | What it changes |
-| --- | --- | --- |
-| New refs | Harness, Runs on | Where your prompt goes when you start a ref, and where the new ref starts. |
-| Handing off work | Harness, Runs on | What Ref's agent launches for each workstream and task it fans out, and where those agents start. |
-
-Runs on lists your machines and sandbox images.
-
-## Hooks
-
-Hooks are the rules agents follow on each kind of run. Your team's rules come before yours. Each rule is an ordinary ref, so changing one opens it. You can also ask any agent to add one.
-
-| Hook | Agents follow it |
+| Rule | Agents follow it |
 | --- | --- |
 | On comment | When a comment starts or reaches an agent. |
 | On Slack mention | When someone @mentions Ref in Slack. |
@@ -46,7 +22,7 @@ For example, ask an agent:
 
 > "Add a rule on comments: whenever a comment asks for an edit, resolve the thread."
 
-A run reads the first 4,000 characters of each hook's rules, and Ref flags a hook that goes past the limit.
+A run reads the first 4,000 characters of each kind's rules, and Ref flags a kind that goes past the limit.
 
 ## Pull requests
 
@@ -59,12 +35,10 @@ Merging acts as you on GitHub, so it needs your GitHub sign-in. Until you've sig
 
 ## Questions you might have
 
-**Which wins: my default or my team's?** Yours, for your own launches. The team default covers members who haven't set one.
+**Where did the default agent go?** To the **Default** row at the top of [Harnesses](https://docs.ref.tools/plans/integrations/harnesses#choose-the-default-harness). Overrides are there too, now called Exceptions.
 
-**Where do I set up the agents themselves?** Select which agents you want to run and manage billing for each one in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses). Behaviors only configures how they work in Ref once set up.
+**Where do I set up the agents themselves?** Select which agents you want to run and manage billing for each one in [Harnesses](https://docs.ref.tools/plans/integrations/harnesses). Behaviors only sets the rules they follow and what they do with pull requests.
 
 **Why does Merging say Set up?** Your GitHub sign-in may be missing. Open it from the row, then pick a mode.
 
-**Why does Behaviors say Ref's agent can't hand off tasks?** The harness set for hand-offs may not be ready. Open it from the message and finish its setup.
-
-Next: [Run agents on your own machines](https://docs.ref.tools/plans/integrations/machines), to add a laptop or server to Runs on.
+Next: [Automations](https://docs.ref.tools/plans/integrations/automations), to start agents on a schedule or when something happens.
