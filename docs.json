@@ -70,7 +70,7 @@
             ]
           },
           {
-            "group": "Settings",
+            "group": "Integrations & Settings",
             "pages": [
               "plans/integrations/harnesses",
               "plans/integrations/machines",
@@ -83,24 +83,19 @@
                   "plans/integrations/linear",
                   "plans/integrations/slack",
                   "plans/integrations/asana",
-                  "plans/integrations/custom-mcp"
+                  "plans/integrations/custom-mcp",
+                  "plans/integrations/custom-launchers",
+                  "plans/integrations/exe-dev",
+                  "plans/integrations/codex",
+                  "plans/integrations/claude-code-web",
+                  {
+                    "group": "Legacy cloud agents",
+                    "pages": ["plans/integrations/cursor", "plans/integrations/devin", "plans/integrations/warp-oz"]
+                  }
                 ]
               },
               "plans/integrations/behaviors",
               "plans/collaboration/change-control"
-            ]
-          },
-          {
-            "group": "More integrations",
-            "pages": [
-              "plans/integrations/exe-dev",
-              "plans/integrations/codex",
-              "plans/integrations/claude-code-web",
-              "plans/integrations/custom-launchers",
-              {
-                "group": "Legacy cloud agents",
-                "pages": ["plans/integrations/cursor", "plans/integrations/devin", "plans/integrations/warp-oz"]
-              }
             ]
           },
           {
