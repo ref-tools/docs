@@ -45,7 +45,11 @@ In a team space, the Automations page has two lists, **Your automations** and **
 5. Under **Runs with**, leave the agent and image on **Default**, or pick them. The defaults come from the **Default** row in Settings → Harnesses. A run continues on the ref's agent when it matches, and otherwise starts a new agent.
 6. Select **Create automation**.
 
+![The Add form on the Automations page: Name and Instructions filled in for a weekly metrics review, Runs on set to Schedule, Repeats set to Every Monday at 9:00, and Runs with set to Default routing, above a Create button.](/plans/integrations/images/automations-new.png)
+
 To check that it worked, look for the new automation in the list. After its first run, select the chevron at the left of its row to see its latest runs, then select a run to open the ref it made.
+
+![The Automations list with three automations, each showing its schedule or trigger, when it last ran and a Pause button.](/plans/integrations/images/automations-settings-list.png)
 
 ## Start an automation from GitHub
 
@@ -82,6 +86,8 @@ A team that wires Datadog with Terraform or its own scripts runs `ref trigger cr
 | List header | **Add** opens a short form for a new automation. **Ask an agent** takes your request and starts a chat where an agent sets the automation up with you. |
 | A row | The automation and its last run. Select the row to open the automation. If it has stopped, hover over the row to see why. |
 | The chevron on a row | Shows the automation's five latest runs under its row. **Show 5 more** loads older runs. Select a run to open it. |
+
+![The Automations list with the Weekly metrics review row open, showing its three latest scheduled runs and how long ago each started.](/plans/integrations/images/automations-team.png)
 
 ## Tips for better results
 

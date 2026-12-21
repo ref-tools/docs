@@ -1,0 +1,12 @@
+{
+  "id": "sandboxes-editor-web-size",
+  "pane": "sandboxes",
+  "theme": "light",
+  "scale": 2,
+  "viewport": { "width": 1280, "height": 900 },
+  "state": [],
+  "crop": { "x": 0, "y": 0, "width": 1600, "height": 1260 },
+  "frame": null,
+  "mask": [],
+  "output": "../plans/integrations/images/sandboxes-editor-web-size.png"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sandboxes-editor-ports",
+  "pane": "sandboxes",
+  "theme": "light",
+  "scale": 2,
+  "viewport": { "width": 1280, "height": 1100 },
+  "state": [],
+  "crop": { "x": 0, "y": 0, "width": 1600, "height": 1360 },
+  "frame": null,
+  "mask": [],
+  "output": "../plans/integrations/images/sandboxes-editor-ports.png"
+}
