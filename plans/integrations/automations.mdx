@@ -42,8 +42,8 @@ In a team space, the Automations page has two lists, **Your automations** and **
 2. In the header of **Your automations** or **Team automations**, select **Add**. To have an agent set it up with you instead, select **Ask an agent** and describe the automation. The agent asks what starts it, what it does each time, where the result goes and, in a team, whose it is.
 3. Enter a **Name** and the **Instructions**.
 4. Set **Runs on** to **Schedule** and choose **Repeats** and a time, or to **Trigger** and choose the trigger. The trigger's state shows beside it, such as "Needs its signing secret". The sections below explain how to set up each kind of trigger.
-5. Under **Runs with**, leave the agent and image on **Default**, or pick them. The defaults come from the **Default** row in Settings → Harnesses. A run continues on the ref's agent when it matches, and otherwise starts a new agent.
-6. Select **Create automation**.
+5. Under **Runs with**, leave it on **Default routing**, or pick an agent and image. The defaults come from the **Default** row in Settings → Harnesses. A run continues on the ref's agent when it matches, and otherwise starts a new agent.
+6. Select **Create**.
 
 ![The Add form on the Automations page: Name and Instructions filled in for a weekly metrics review, Runs on set to Schedule, Repeats set to Every Monday at 9:00, and Runs with set to Default routing, above a Create button.](/plans/integrations/images/automations-new.png)
 
@@ -116,7 +116,7 @@ The agent in **Ask an agent** asks you the questions above. You can also start w
 
 **The trigger list says "No triggers yet". What do I do?** Install Ref's GitHub App in **Settings → Integrations → GitHub**, set up Datadog in **Settings → Integrations → Datadog**, or make one with `ref trigger create`.
 
-**Which agent runs my automation?** The one you pick under **Runs with**. Left on **Default**, it uses the harness and image set on the **Default** row in Settings → Harnesses.
+**Which agent runs my automation?** The one you pick under **Runs with**. Left on **Default routing**, it uses the harness and image set on the **Default** row in Settings → Harnesses.
 
 **What does Didn't start mean in an automation's runs?** The run failed before its agent started. A run that was canceled shows as Skipped.
 
