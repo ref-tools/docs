@@ -12,12 +12,9 @@ description: "Key differences between the popular documentation search MCP serve
 | Token optimization | Consistent ~3k tokens/query | Adaptive 500-5k tokens/query |
 | Tools | `resolve-library-id`, `query-docs` | `ref_search_documentation`, `ref_read_url` |
 | Scrape any URL on the fly | No | Yes |
-| Private repos | Paid add-on | Included |
+| Private repos | Yes | Yes |
 | PDF & file upload | No | Yes |
-| Repo indexing | Paid | Free |
 | Prompt injection protection | In-house | [Centure.ai](https://centure.ai/) |
-| Paid plan | $10/mo for 500 queries | $9/mo for 1,000 queries |
-
 
 ## Search Philosophy
 
@@ -33,7 +30,7 @@ Context7 asks your agent to pick a library and then query that library's docs.
 
 **Limitations:**
 - Batch retrieval doesn't match iterative agent/human search patterns
-- Limited to snippets from public documentation—no private repos, PDFs, or file uploads without paid upgrades
+- Limited to pre-extracted snippets, with no PDFs or file uploads
 
 ### Ref's Approach
 
@@ -59,15 +56,11 @@ Both servers optimize for **token usage** because:
 
 ## Why Ref Wins
 
-**2x the value:** \$9/month gets you 1,000 queries on Ref vs. 500 queries for \$10/month on Context7. That's more than double the queries per dollar.
-
 **Agent-controlled retrieval:** Ref lets your agent decide which pages to read, adapting token usage to the task at hand. Context7 returns fixed batches—the agent only picks a library, then gets whatever the system decides to send back.
 
 **Source of truth access:** Ref can retrieve any content type from documentation—explanatory text, warnings, prose, and code—returning only the relevant chunks needed. Context7 limits results to pre-extracted code snippets, which can miss important context and explanations.
 
-**More sources, no extra cost:** Ref includes private GitHub repos, PDF indexing, and file uploads in the base plan. Context7 charges extra for private repos and doesn't support PDFs or file uploads at all.
-
-**Free repo indexing:** Index your own repositories at no additional cost. Context7 charges for this feature.
+**More sources:** Ref searches private GitHub repos, PDFs, and file uploads alongside public docs. Context7 doesn't support PDFs or file uploads.
 
 **Matches how agents work:** Ref's search + read tools align with how frontier models are trained. OpenAI explicitly requires this pattern for Deep Research integration, signaling this is the future of agentic search.
 
