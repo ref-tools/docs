@@ -1,13 +1,15 @@
 ---
 title: "Migrating from Conductor"
-description: "Conductor is joining Meta and Conductor Cloud shuts down on November 20, 2026. Here's how to run parallel Claude Code agents, in the cloud and on your laptop, with your team in Ref."
+description: "Conductor is now part of Meta. If you're weighing alternatives, here's how to run parallel Claude Code agents, in the cloud and on your laptop, with your team in Ref."
 ---
 
 import GetHelp from '/snippets/get-help.mdx';
 
 ## What happened
 
-[Conductor](https://conductor.build) has been [acquired by Meta](https://www.conductor.build/announcement). If you're looking for a replacement, Ref is where your team runs its coding agents together, with one shared doc per project that carries the context, so work hands off between people and agents.
+[Conductor](https://conductor.build) [announced on November 4, 2026](https://www.conductor.build/announcement) that it's joining Meta. It first said Conductor Cloud would shut down, then changed its plans, and [Conductor is still being developed](https://www.conductor.build/changelog).
+
+If the change has you looking at other options, Ref is where your team runs its coding agents together, with one shared doc per project that carries the context, so work hands off between people and agents.
 
 ## Why Ref
 
@@ -19,7 +21,7 @@ Ref is where your team runs its coding agents together.
 - **Context that outlives the chat.** Decisions, diagrams and what each agent tried stay in the doc for the next person or agent.
 - **Review when it matters.** [Approve Tasks](/plans/collaboration/reviews) before code starts, and check each PR before it merges.
 
-The rest of this page takes what you did in Conductor and shows how to do it in Ref.
+The rest of this page takes what you do in Conductor and shows how to do it in Ref.
 
 ## Set up Ref
 
@@ -37,7 +39,7 @@ The rest of this page takes what you did in Conductor and shows how to do it in 
 
 ## Run parallel agents
 
-**In Conductor**, you manage agents one by one. Each workspace was a git worktree on its own branch.
+**In Conductor**, you manage agents one by one. Each workspace is a git worktree on its own branch.
 
 **In Ref**, you can do the same thing. You can also work in a notebook to manage multiple agents working on the same shared context. See [Multi-agent workflows](/plans/workflows/multi-agent).
 
@@ -47,7 +49,7 @@ Ref drives those agents over the [Agent Client Protocol](https://agentclientprot
 
 ## Run in the cloud, with your laptop when you need it
 
-**In Conductor Cloud**, agents ran on Conductor's machines.
+**In Conductor Cloud**, agents run on Conductor's machines.
 
 **In Ref**, the Ref agent runs in the cloud and can send work to your paired laptop or cloud machine. Ref also integrates with cloud harnesses as well: [Cursor, Devin or Warp OZ](/plans/integrations/overview). To get an always-on machine of your own, set up an [exe.dev box](/plans/integrations/exe-dev) and pair it the same way as a laptop.
 
@@ -55,7 +57,7 @@ Ref includes a hosted Claude Code agent which supports bring-your-own-key.
 
 ## Review and steer
 
-**In Conductor**, you left comments in the Diff Viewer and they went back to the agent.
+**In Conductor**, you leave comments in the Diff Viewer and they go back to the agent.
 
 **In Ref**, you [comment and review](/plans/collaboration/reviews) on the ref or the PR, a reviewer agent checks the PR, and your comments go to the agent doing the work.
 
